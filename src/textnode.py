@@ -76,11 +76,11 @@ def split_nodes_delimiter_walk(old_nodes: list[TextNode]) -> list[TextNode]:
         for d in ['`', '**', '__']:
             match d:
                case '`':
-                   delimiter_array = split_nodes_delimiter(old_nodes, "`", TextType.CODE)        
+                   delimiter_array = split_nodes_delimiter(n, "`", TextType.CODE)        
                case '**':
-                   delimiter_array = split_nodes_delimiter(old_nodes, "`", TextType.BOLD)        
+                   delimiter_array = split_nodes_delimiter(n, "**", TextType.BOLD)        
                case '__':
-                   delimiter_array = split_nodes_delimiter(old_nodes, "`", TextType.ITALIC)        
+                   delimiter_array = split_nodes_delimiter(n, "__", TextType.ITALIC)        
                case _:
                     raise Exception("split_nodes_delimiter_walk error")
 
