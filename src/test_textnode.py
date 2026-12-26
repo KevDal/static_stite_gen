@@ -1,7 +1,6 @@
 import unittest
 from textnode import TextNode, TextType
 from textnode import text_node_to_html_node, split_nodes_delimiter 
-from textnode import split_nodes_delimiter_walk
 
 
 
@@ -79,9 +78,11 @@ class TestTextNode(unittest.TestCase):
 
     def test_split_nodes_multiple_delimiters(self):
         n = [TextNode("Read **this** and `that`.", TextType.TEXT)]
-        nn = split_nodes_delimiter_walk(n)
-        print(nn)
-        self.assertEqual(len(nn), 8)
+        nn = split_nodes_delimiter(n, "`", TextType.CODE)
+        nnn = split_nodes_delimiter(nn, "**", TextType.BOLD)
+        nnnn = split_nodes_delimiter(nnn, "__", TextType.ITALIC)
+        print(f"\n\nFinal output: {nnnn}")
+        self.assertEqual(len(nnnn), 5)
 
 
 if __name__ == "__main__":
