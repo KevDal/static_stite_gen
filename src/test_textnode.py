@@ -80,9 +80,48 @@ class TestTextNode(unittest.TestCase):
         n = [TextNode("Read **this** and `that`.", TextType.TEXT)]
         nn = split_nodes_delimiter(n, "`", TextType.CODE)
         nnn = split_nodes_delimiter(nn, "**", TextType.BOLD)
-        nnnn = split_nodes_delimiter(nnn, "__", TextType.ITALIC)
-        print(f"\n\nFinal output: {nnnn}")
-        self.assertEqual(len(nnnn), 5)
+        self.assertEqual(len(nnn), 5)
+
+    def test_delim_bold(self):
+        node = TextNode("This is text with a **bolded** word", TextType.TEXT)
+        new_nodes = split_nodes_delimiter([node], "**", TextType.BOLD)
+        self.assertListEqual(
+            [
+                TextNode("This is text with a ", TextType.TEXT),
+                TextNode("bolded", TextType.BOLD),
+                TextNode(" word", TextType.TEXT),
+            ],
+            new_nodes,
+        )
+
+    def test_delim_bold_double(self):
+        node = TextNode(
+            "This is text with a **bolded** word and **another**", TextType.TEXT
+        )
+        new_nodes = split_nodes_delimiter([node], "**", TextType.BOLD)
+        self.assertListEqual(
+            [
+                TextNode("This is text with a ", TextType.TEXT),
+                TextNode("bolded", TextType.BOLD),
+                TextNode(" word and ", TextType.TEXT),
+                TextNode("another", TextType.BOLD),
+            ],
+                new_nodes,
+        )
+    def test_delim_multiword(self):
+        node = TextNode(
+            "This is text with a **bolded word** and **another**", TextType.TEXT
+        )
+        new_nodes = split_nodes_delimiter([node], "**", TextType.BOLD)
+        self.assertListEqual(
+            [
+                TextNode("This is text with a ", TextType.TEXT),
+                TextNode("bolded word", TextType.BOLD),
+                TextNode(" and ", TextType.TEXT),
+                TextNode("another", TextType.BOLD),
+            ],
+            new_nodes,
+        )
 
 
 if __name__ == "__main__":

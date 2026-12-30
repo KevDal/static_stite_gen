@@ -59,19 +59,21 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
 def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
     new_nodes = []
     for n in old_nodes:
-        if n.text_type.value == "text" and delimiter in n.text:
-            new_node_strings = n.text.split(delimiter)
-            new_nodes.append(
-                TextNode(new_node_strings[0], TextType.TEXT),
-            )
-            new_nodes.append(
-                TextNode(new_node_strings[1], text_type),
-            )
-            new_nodes.append(
-                TextNode(new_node_strings[2], TextType.TEXT),
-            )
-        else:
-            new_nodes.append(n)
+        if n.text_type.value != "text":
+            new_nodes.append(old_nodes)
+            continue
+        split_nodes = []
+        sections = n.text.split(delimiter)
+        if len(sections) % 2 == 0:
+            raise ValueError("invalid markdown, formatted section not closed")
+        for i in range(len(sections)):
+            if sections[i] == "":
+                continue
+            if i % 2 == 0:
+                split_nodes.append(TextNode(sections[i], TextType.TEXT))
+            else:
+                split_nodes.append(TextNode(sections[i], text_type))
+        new_nodes.extend(split_nodes)
     return  new_nodes
 
     
